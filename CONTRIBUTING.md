@@ -26,7 +26,7 @@ Thank you for looking. fsharp-wasm is an open-source organisation that compiles 
 
 | you want to change | clone | then |
 |---|---|---|
-| an **application** (the editors, the SaaS demo, the shop, SCADA, accounting) | that repository | **today (2026-12-25):** `git clone --recurse-submodules`, then the README's `bash build/test.sh dotnet` and `bash build/build.sh`: the application carries the layers it stands on under `lib/`. **After the packages of 0.2 are released** (prepared and measured, see [docs/packages](https://fsharp-wasm.github.io/docs/packages)): `dotnet tool restore`, `dotnet test`, `dotnet fsharp-wasm src/App --outDir dist`, `npm install` — no submodules, no environment variables |
+| an **application** (the editors, the SaaS demo, the shop, SCADA, accounting) | that repository | the **SaaS demo is on packages** (2026-12-25): `git clone`, `dotnet run --project tests/Saas.Tests -c Release`, `bash build/build.sh`, `npm install` — no submodules, no environment variables. The **other applications** still carry the layers they stand on under `lib/`: `git clone --recurse-submodules`, then the README's build script; they move to packages one by one (see [docs/packages](https://fsharp-wasm.github.io/docs/packages)) |
 | a **layer** (core, graphics, gui, runtime, Wasmecto) and see it in an application | the layer, the application, and the other layers beside them | `bash fsharp-wasm-core/tools/fw/feed.sh` packs what is on your disk into a local feed; the application builds against it (`dotnet build -p:FwVersion=<what it printed> -p:RestoreAdditionalProjectSources=<feed>`) |
 | the **compiler** | [fsharp-wasm](https://github.com/fsharp-wasm/fsharp-wasm) | its README: the submodules, the patched F# compiler once, then `bash tests/run-all.sh` |
 
