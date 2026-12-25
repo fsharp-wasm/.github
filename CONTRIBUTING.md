@@ -22,6 +22,16 @@ Thank you for looking. fsharp-wasm is an open-source organisation that compiles 
 [fsharp-wasm.github.io/docs/getting-started](https://fsharp-wasm.github.io/docs/getting-started) takes you from nothing to a running module; the
 [tests page](https://fsharp-wasm.github.io/tests) lists every suite and how to run it.
 
+## Setting up: what you clone
+
+| you want to change | clone | then |
+|---|---|---|
+| an **application** (the editors, the SaaS demo, the shop, SCADA, accounting) | that repository | **today (2026-12-25):** `git clone --recurse-submodules`, then the README's `bash build/test.sh dotnet` and `bash build/build.sh`: the application carries the layers it stands on under `lib/`. **After the packages of 0.2 are released** (prepared and measured, see [docs/packages](https://fsharp-wasm.github.io/docs/packages)): `dotnet tool restore`, `dotnet test`, `dotnet fsharp-wasm src/App --outDir dist`, `npm install` — no submodules, no environment variables |
+| a **layer** (core, graphics, gui, runtime, Wasmecto) and see it in an application | the layer, the application, and the other layers beside them | `bash fsharp-wasm-core/tools/fw/feed.sh` packs what is on your disk into a local feed; the application builds against it (`dotnet build -p:FwVersion=<what it printed> -p:RestoreAdditionalProjectSources=<feed>`) |
+| the **compiler** | [fsharp-wasm](https://github.com/fsharp-wasm/fsharp-wasm) | its README: the submodules, the patched F# compiler once, then `bash tests/run-all.sh` |
+
+If setting up takes more than these lines, that is a bug in the repository: open an issue, it is on the maintainers.
+
 ## Ways to help
 
 - **A program that does not compile.** An issue with the F# source is the best bug report we get: it becomes a test. The known gaps are listed in the compiler's
