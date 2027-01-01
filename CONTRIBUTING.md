@@ -3,7 +3,32 @@
 Thank you for looking. fsharp-wasm is an open-source organisation that compiles F# to WebAssembly GC and builds the libraries, hosts and tools around it. It is
 **experimental and early**, which means your work shapes the direction. This page is the default for every repository of the organisation; a repository may add its own.
 
+## Start here
+
+1. **See it work (15 minutes).** [fsharp-wasm.github.io/docs/getting-started](https://fsharp-wasm.github.io/docs/getting-started) is the path that the compiler's release workflow tests: the tool, the template, a program compiled to WebAssembly GC and run by Node. It needs the .NET SDK and Node.js 22.
+2. **Pick the repository by what you want to do**, clone it, and run what its README says (the commands below are from the READMEs; the README wins if it has changed):
+
+   | you want to | repository | build and test |
+   |---|---|---|
+   | fix or find a compiler fault | [fsharp-wasm](https://github.com/fsharp-wasm/fsharp-wasm) | `bash tests/run-all.sh` |
+   | work on a standard library (data, formulas, edits, forecast ...) | [fsharp-wasm-core](https://github.com/fsharp-wasm/fsharp-wasm-core) | `dotnet run --project tests/FSharp.WasmCore.Tests` |
+   | scene graph, widgets, charts | [fsharp-wasm-graphics](https://github.com/fsharp-wasm/fsharp-wasm-graphics) | `dotnet build FSharp.Graphics.slnx -c Release`, then the tests of the README |
+   | the browser runtime and the demos | [fsharp-wasm-runtime](https://github.com/fsharp-wasm/fsharp-wasm-runtime) | `npm run build`, `npm run test:e2e` |
+   | a server module | [fsharp-wasm-backend](https://github.com/fsharp-wasm/fsharp-wasm-backend) | `dotnet test FSharp.Wasm.slnx -c Release` |
+   | an application or editor | [plan editor](https://github.com/fsharp-wasm/fsharp-wasm-plan-editor), [newsletter designer](https://github.com/fsharp-wasm/fsharp-wasm-newsletter), [workflow](https://github.com/fsharp-wasm/fsharp-wasm-workflow), [SaaS boilerplate](https://github.com/fsharp-wasm/fsharp-wasm-saas) | "Build and test" in its README |
+   | the website and the documentation | [fsharp-wasm.github.io](https://github.com/fsharp-wasm/fsharp-wasm.github.io) | `npm install --legacy-peer-deps`, `npm run dev` (Node 22) |
+
+   Every library, with its repository, size and what it does, is on the [SDK page](https://fsharp-wasm.github.io/sdk); who builds on what is on the [stack page](https://fsharp-wasm.github.io/stack); what passes today is on the [status page](https://fsharp-wasm.github.io/status); what each release carried is on the [releases page](https://fsharp-wasm.github.io/releases).
+3. **Know how we work.** The one place it is written down is [AGENTS.md of the compiler](https://github.com/fsharp-wasm/fsharp-wasm/blob/develop/AGENTS.md); the rules that matter first:
+   - **A fault found while building on the stack is fixed in the compiler**, not worked around in the library that found it.
+   - **Look before you write.** Before a new type, function, widget or library, ask what exists: `node tools/stack-map/find.mjs <words> --root=<the folder that holds your checkouts>` (in the compiler repository). Say what you found in the commit message: `Looked for: <words> -> <what exists>`.
+   - **Claim only what was measured, and date it.** A number in a document comes from a run; no "blazing", no "production-ready".
+   - **Work is tracked as issues**, one per task, and a commit that does the work of an issue names it (`Refs fsharp-wasm/<repo>#<n>`).
+   - **`develop` is where work happens, `main` moves by pull request** when the checks are green.
+
 ## Where things are
+
+The list below is the short one; [the projects page](https://fsharp-wasm.github.io/projects) and the [SDK page](https://fsharp-wasm.github.io/sdk) are made from the repositories and are the complete one.
 
 | repository | what it is |
 |---|---|
@@ -21,6 +46,16 @@ Thank you for looking. fsharp-wasm is an open-source organisation that compiles 
 
 [fsharp-wasm.github.io/docs/getting-started](https://fsharp-wasm.github.io/docs/getting-started) takes you from nothing to a running module; the
 [tests page](https://fsharp-wasm.github.io/tests) lists every suite and how to run it.
+
+## Setting up: what you clone
+
+| you want to change | clone | then |
+|---|---|---|
+| an **application** (the editors, the SaaS demo, the shop, SCADA, accounting) | that repository | **eight applications are on packages** (2026-12-25: SaaS, the shop, workflow, medical, Lumen, SCADA, the widget editor, the newsletter designer): `git clone`, then the README's commands (`bash build/test.sh`, `bash build/build.sh`, `npm install`) — no submodules, no environment variables, the compiler is a .NET tool (`dotnet tool restore`). The **others** (accounting, the backend, the newest repositories) still carry the layers they stand on under `lib/`: `git clone --recurse-submodules`, then the README's build script; they move one by one (see [docs/packages](https://fsharp-wasm.github.io/docs/packages)) |
+| a **layer** (core, graphics, gui, runtime, Wasmecto) and see it in an application | the layer, the application, and the other layers beside them (or none: `--fetch`) | `eval "$(bash fsharp-wasm-core/tools/fw/latest.sh --export)"` packs what is on your disk into a local feed and makes the build use it; then build and test as usual. **On `develop` and on your disk the latest state of the layers is used, on `main` and in a release the versions a repository names** (the compiler's AGENTS.md, section 16); CI runs both as the legs `pinned` and `latest` |
+| the **compiler** | [fsharp-wasm](https://github.com/fsharp-wasm/fsharp-wasm) | its README: the submodules, the patched F# compiler once, then `bash tests/run-all.sh` |
+
+If setting up takes more than these lines, that is a bug in the repository: open an issue, it is on the maintainers.
 
 ## Ways to help
 
